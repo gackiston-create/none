@@ -21,7 +21,8 @@ A choice-driven, psychologically grounded life story about an ordinary person. T
 ## Current status
 - Repository inspected: initial README only; default branch main; write permission confirmed.
 - Engine selected: Godot 4, UI-first.
-- Milestone 1 implementation committed; runtime verification pending.
+- Milestone 1 files committed: Godot project, opening-day narrative, choice/state tracking, save/load/restart, and validation workflow.
+- Runtime verification is not yet confirmed: this workspace has no Godot executable, and GitHub Actions has not reported a run yet.
 
 ## Exit criteria for milestone 1
 Project opens in Godot 4, main scene runs, choices update state, save/load works, and the opening day can be completed without dead ends.
