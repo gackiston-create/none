@@ -1,4 +1,4 @@
-name: Godot validation
+name: Android APK
 
 on:
   push:
@@ -7,17 +7,73 @@ on:
   workflow_dispatch:
 
 jobs:
-  validate:
+  android:
+    name: Build Android APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Godot
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages required by Godot 4.3
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-34" \
+            "build-tools;34.0.0" \
+            "cmdline-tools;latest" \
+            "ndk;23.2.8568313" \
+            "cmake;3.10.2.4988404"
+
+      - name: Set up Godot 4.3 and Android export templates
         uses: chickensoft-games/setup-godot@v2
         with:
           version: 4.3.0
           use-dotnet: false
-      - name: Import project
+          include-templates: true
+
+      - name: Create temporary Android debug signing key
+        run: |
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -v \
+            -keystore "$HOME/.android/debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+
+      - name: Import and validate project
         run: godot --headless --editor --path . --quit
-      - name: Run opening scene
-        run: godot --headless --path . --quit-after 5
+
+      - name: Export installable Android APK
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/TheOrdinaryHours.apk
+          test -s build/TheOrdinaryHours.apk
+          unzip -t build/TheOrdinaryHours.apk
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging build/TheOrdinaryHours.apk | head -n 5
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: The-Ordinary-Hours-Android-APK
+          path: build/TheOrdinaryHours.apk
+          if-no-files-found: error
+          retention-days: 30
