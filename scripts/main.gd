@@ -70,9 +70,18 @@ const STORY := {
 		"date": "WEDNESDAY · 6:52 AM", "title": "What the envelope says",
 		"body": "The radiator knocks twice this morning, then gives up. Elias opens the electricity envelope while the kettle warms. The bill is not disastrous. It is simply more than he wanted to think about before breakfast.\n\nThe amount is underlined in blue pencil. He cannot tell whether the mark is his or someone else's. The envelope has been on the table long enough to become part of the furniture.",
 		"choices": [
-			{"text": "Put the bill beside the calendar and work out what can wait.", "next": "day2_mara", "delta": {"composure": 1}, "flag": "faced_bill"},
-			{"text": "Pay it now. A smaller worry is still a worry.", "next": "day2_mara", "delta": {"weariness": 1}, "flag": "paid_bill"},
-			{"text": "Leave it for tonight. You have other things to think about.", "next": "day2_mara", "delta": {"weariness": 1}, "flag": "delayed_bill"}
+			{"text": "Put the bill beside the calendar and work out what can wait.", "next": "day2_stairwell", "delta": {"composure": 1}, "flag": "faced_bill"},
+			{"text": "Pay it now. A smaller worry is still a worry.", "next": "day2_stairwell", "delta": {"weariness": 1}, "flag": "paid_bill"},
+			{"text": "Leave it for tonight. You have other things to think about.", "next": "day2_stairwell", "delta": {"weariness": 1}, "flag": "delayed_bill"}
+		]
+	},
+	"day2_stairwell": {
+		"date": "WEDNESDAY · 7:14 AM", "title": "The chair on the landing",
+		"body": "The chair upstairs scrapes across the floor again. When Elias opens his door, Mrs. Varga is halfway down the stairs, trying to turn an armchair through a space that is plainly too narrow.\n\nShe has lived above him for six years. They know each other's footsteps better than each other's names. Today she is clearing a corner of her sitting room for her granddaughter Ruth, who may come to stay for a fortnight.\n\n'She said she'd think about it,' Mrs. Varga says. 'Young people have invented a very polite way of not answering.' The chair catches on the banister. She looks at it, not at Elias.",
+		"choices": [
+			{"text": "Take the other end of the chair and help her turn it.", "next": "day2_mara", "delta": {"openness": 1}, "flag": "helped_varga"},
+			{"text": "Tell her the chair is clearly winning. She laughs despite herself.", "next": "day2_mara", "delta": {"composure": 1}, "flag": "joked_with_varga"},
+			{"text": "Apologise and hurry downstairs. You are already late.", "next": "day2_mara", "delta": {"weariness": 1}, "flag": "rushed_varga"}
 		]
 	},
 	"day2_mara": {
@@ -277,6 +286,10 @@ func _render() -> void:
 	var displayed_body := str(entry["body"])
 	if current_scene == "day2_morning" and flags.has("opened_bill"):
 		displayed_body += "\n\nHe remembers opening it yesterday and putting it aside. The number has not changed; only his willingness to look at it has."
+	if current_scene == "day2_evening" and flags.has("helped_varga"):
+		displayed_body += "\n\nOutside his door, a small plate waits beneath an upside-down saucer. There is a slice of bread with caraway and no note. Mrs. Varga has decided that thanks are best delivered before they can become a conversation."
+	if current_scene == "day2_evening" and flags.has("rushed_varga"):
+		displayed_body += "\n\nUpstairs, the chair scrapes across the floor once more. Then there is a burst of laughter, and the sound of two people trying to move something at the same time."
 	if current_scene == "day2_lunch" and flags.has("assumed_mara_staying"):
 		displayed_body += "\n\nMara notices that he keeps speaking as if the interview is already a decision she has made against him. She lets the silence sit for a moment, then asks whether he has ever wanted to leave."
 	if current_scene == "day2_phone" and flags.has("promised_visit"):
