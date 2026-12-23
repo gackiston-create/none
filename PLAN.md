@@ -9,7 +9,16 @@ A choice-driven, psychologically grounded life story about an ordinary person. T
 - Tone: intimate, observant, restrained, melancholic, humane.
 - Themes: routine, loneliness, family, intimacy, regret, identity, self-deception, small acts of courage.
 - Narrative rule: the player learns what Elias knows; no arbitrary dramatic-ironical reveals.
-- Politics and conspiracies remain background texture, never the main plot.
+- Politics and conspiracies remain background texture, never the main plot.\n- The story must make the town and supporting cast feel alive independently of Elias.\n- Choices should be emotionally legible but rarely have a cleanly correct answer.\n- Inspiration is drawn from character-driven works such as Night in the Woods, Pentiment, and Kentucky Route Zero at the level of craft principles only; no borrowed plots or characters.
+
+## Narrative expansion — active priority
+This is the most important current story milestone. It deepens the original opening without changing the game's identity.
+- Add supporting characters with independent goals, contradictions, flaws, and lives beyond Elias.
+- Make choices echo into later scenes through remembered flags, relationship values, and altered dialogue.
+- Reveal family history through ordinary objects and conflicting recollections rather than twist-driven exposition.
+- Balance grief and loneliness with humour, warmth, appetite, awkwardness, and small pleasures.
+- Keep stakes intimate and believable; do not manufacture crime, conspiracy, or catastrophe to force momentum.
+- Maintain a story bible as the source of truth for character continuity, motifs, long-running threads, and narrative rules.
 
 ## Milestones
 1. Playable vertical slice — Godot 4 project, text-first interface, opening chapter, meaningful choices, tracked traits/relationships, save/load, restart, and a clear slice ending.
@@ -23,6 +32,10 @@ A choice-driven, psychologically grounded life story about an ordinary person. T
 - Engine selected: Godot 4, UI-first.
 - Target delivery: Android phone APK built by GitHub Actions; portrait layout and ARM64-only package to avoid unnecessary APK size.
 - Milestone 1 files committed: Godot project, opening-day narrative, choice/state tracking, save/load/restart, and validation workflow.
+- Narrative expansion started: added `STORY_BIBLE.md` and an eight-scene second-day sequence.
+- New story threads: Mara's possible move and independent plans; the mother's ordinary grief and a small list left by Elias's father; Elias's tendency to confuse avoidance with kindness; work responsibilities and boundaries.
+- Choices from the first day now condition selected second-day lines. New choices also update relationship and personal-state values.
+- Current narrative validation: static source checks confirm the new scenes, continuation path, consequence callbacks, and existing save/load functions are present. Godot runtime/Android workflow validation is still pending for this commit.
 - Android APK successfully built by GitHub Actions on commit ba6533e. The workflow imported the Godot project, exported the APK, verified the ZIP contents, inspected the Android package metadata, and uploaded the artifact.
 - APK: 24,145,227 bytes; package ID `com.gackiston.theordinaryhours`; version 0.1.0; Android target SDK 34; ARM64 build.
 - Root cause of the earlier export block was missing ETC2/ASTC texture import support. Enabled `rendering/textures/vram_compression/import_etc2_astc=true` for Android.
