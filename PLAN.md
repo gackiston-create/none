@@ -23,7 +23,9 @@ A choice-driven, psychologically grounded life story about an ordinary person. T
 - Engine selected: Godot 4, UI-first.
 - Target delivery: Android phone APK built by GitHub Actions; portrait layout and ARM64-only package to avoid unnecessary APK size.
 - Milestone 1 files committed: Godot project, opening-day narrative, choice/state tracking, save/load/restart, and validation workflow.
-- Desktop/headless validation passed earlier. Android export preset and APK workflow are now committed; APK build and package validation are pending.
+- Android APK successfully built by GitHub Actions on commit ba6533e. The workflow imported the Godot project, exported the APK, verified the ZIP contents, inspected the Android package metadata, and uploaded the artifact.
+- APK: 24,145,227 bytes; package ID `com.gackiston.theordinaryhours`; version 0.1.0; Android target SDK 34; ARM64 build.
+- Root cause of the earlier export block was missing ETC2/ASTC texture import support. Enabled `rendering/textures/vram_compression/import_etc2_astc=true` for Android.
 
 ## Exit criteria for milestone 1
 Project opens in Godot 4, main scene runs, choices update state, save/load works, and the opening day can be completed without dead ends.
