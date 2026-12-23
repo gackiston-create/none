@@ -79,7 +79,7 @@ jobs:
       - name: Export installable Android APK
         run: |
           mkdir -p build
-          godot --headless --path . --export-debug "Android" build/TheOrdinaryHours.apk
+          godot --headless --verbose --path . --export-debug "Android" build/TheOrdinaryHours.apk
           test -s build/TheOrdinaryHours.apk
           unzip -t build/TheOrdinaryHours.apk
           "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging build/TheOrdinaryHours.apk | head -n 5
