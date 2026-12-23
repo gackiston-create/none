@@ -9,7 +9,10 @@ A choice-driven, psychologically grounded life story about an ordinary person. T
 - Tone: intimate, observant, restrained, melancholic, humane.
 - Themes: routine, loneliness, family, intimacy, regret, identity, self-deception, small acts of courage.
 - Narrative rule: the player learns what Elias knows; no arbitrary dramatic-ironical reveals.
-- Politics and conspiracies remain background texture, never the main plot.\n- The story must make the town and supporting cast feel alive independently of Elias.\n- Choices should be emotionally legible but rarely have a cleanly correct answer.\n- Inspiration is drawn from character-driven works such as Night in the Woods, Pentiment, and Kentucky Route Zero at the level of craft principles only; no borrowed plots or characters.
+- Politics and conspiracies remain background texture, never the main plot.
+- The story must make the town and supporting cast feel alive independently of Elias.
+- Choices should be emotionally legible but rarely have a cleanly correct answer.
+- Inspiration is drawn from character-driven works such as Night in the Woods, Pentiment, and Kentucky Route Zero at the level of craft principles only; no borrowed plots or characters.
 
 ## Narrative expansion — active priority
 This is the most important current story milestone. It deepens the original opening without changing the game's identity.
