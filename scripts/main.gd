@@ -134,7 +134,7 @@ const STORY := {
 	},
 	"end": {
 		"date": "THE ORDINARY HOURS · CHAPTER ONE", "title": "A day, not a destiny",
-		"body": "You have reached the end of the opening day. Elias has not solved a mystery or changed the world. He has simply moved through one Tuesday, carrying old habits and making a few small choices.\n\nThe next chapter will remember what he did today. His relationships, habits, and private understanding of himself will shape what becomes possible.",
+		"body": "The first Tuesday is over. Elias has not solved a mystery or changed the world. He has simply moved through a day, carrying old habits and making a few small choices.\n\nBut the day is not sealed away. People remember what was said, plans continue without him, and tomorrow may ask a different question.",
 		"choices": [{"text": "Begin Wednesday. The town has not been waiting for you.", "next": "day2_morning", "delta": {}, "flag": "began_second_day"}]
 	}
 }
@@ -276,13 +276,13 @@ func _render() -> void:
 	heading.text = str(entry["title"])
 	var displayed_body := str(entry["body"])
 	if current_scene == "day2_morning" and flags.has("opened_bill"):
-		displayed_body += "\\n\\nHe remembers opening it yesterday and putting it aside. The number has not changed; only his willingness to look at it has."
+		displayed_body += "\n\nHe remembers opening it yesterday and putting it aside. The number has not changed; only his willingness to look at it has."
 	if current_scene == "day2_lunch" and flags.has("assumed_mara_staying"):
-		displayed_body += "\\n\\nMara notices that he keeps speaking as if the interview is already a decision she has made against him. She lets the silence sit for a moment, then asks whether he has ever wanted to leave."
+		displayed_body += "\n\nMara notices that he keeps speaking as if the interview is already a decision she has made against him. She lets the silence sit for a moment, then asks whether he has ever wanted to leave."
 	if current_scene == "day2_phone" and flags.has("promised_visit"):
-		displayed_body += "\\n\\nIngrid asks whether Sunday is still possible. She says it lightly, but waits for the answer."
+		displayed_body += "\n\nIngrid asks whether Sunday is still possible. She says it lightly, but waits for the answer."
 	if current_scene == "day2_phone" and flags.has("postcard_away"):
-		displayed_body += "\\n\\nThere is a small pause before she mentions the timetable. Perhaps she had hoped he would call first."
+		displayed_body += "\n\nThere is a small pause before she mentions the timetable. Perhaps she had hoped he would call first."
 	prose.text = displayed_body
 	status_line.text = "COMPOSURE %d   ·   OPENNESS %d   ·   FATIGUE %d   ·   MOTHER %d   ·   MARA %d" % [
 		int(traits["composure"]), int(traits["openness"]), int(traits["weariness"]), int(bonds["mother"]), int(bonds["mara"])
