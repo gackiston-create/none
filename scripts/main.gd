@@ -284,6 +284,16 @@ func _render() -> void:
 	eyebrow.text = str(entry["date"])
 	heading.text = str(entry["title"])
 	var displayed_body := str(entry["body"])
+	if current_scene == "day2_mara" and flags.has("told_mara_truth"):
+		displayed_body += "\n\nShe remembers what Elias said yesterday about not sleeping well. She does not press him; she only asks whether the night was any better."
+	if current_scene == "day2_mara" and flags.has("avoided_mara"):
+		displayed_body += "\n\nYesterday he hurried away before the conversation could begin. Today Mara lets him set the pace, though the greeting is a little more formal."
+	if current_scene == "day2_office" and flags.has("accepted_overtime"):
+		displayed_body += "\n\nHeller speaks as if yesterday's agreement settled the matter. He has already begun to rely on Elias's evenings."
+	if current_scene == "day2_office" and flags.has("refused_overtime"):
+		displayed_body += "\n\nThis time Heller asks rather than assumes. He seems faintly surprised that the distinction matters."
+	if current_scene == "day2_office" and flags.has("asked_for_time"):
+		displayed_body += "\n\nHeller asks whether Elias managed to check his plans. The question is polite; the expectation underneath it is less clear."
 	if current_scene == "day2_morning" and flags.has("opened_bill"):
 		displayed_body += "\n\nHe remembers opening it yesterday and putting it aside. The number has not changed; only his willingness to look at it has."
 	if current_scene == "day2_evening" and flags.has("helped_varga"):
