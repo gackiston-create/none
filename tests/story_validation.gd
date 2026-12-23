@@ -8,7 +8,7 @@ func _initialize() -> void:
 	var scene_count := story.size()
 	var choice_count := 0
 
-	assert(scene_count >= 15, "Expected the opening and second-day scenes to exist.")
+	assert(scene_count >= 16, "Expected the opening and second-day scenes to exist.")
 
 	for scene_id in story:
 		var scene: Dictionary = story[scene_id]
