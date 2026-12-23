@@ -209,8 +209,8 @@ func _render() -> void:
 	eyebrow.text = str(entry["date"])
 	heading.text = str(entry["title"])
 	prose.text = str(entry["body"])
-	status_line.text = "COMPOSURE %d   ·   OPENNESS %d   ·   FATIGUE %d" % [
-		int(traits["composure"]), int(traits["openness"]), int(traits["weariness"])
+	status_line.text = "COMPOSURE %d   ·   OPENNESS %d   ·   FATIGUE %d   ·   MOTHER %d   ·   MARA %d" % [
+		int(traits["composure"]), int(traits["openness"]), int(traits["weariness"]), int(bonds["mother"]), int(bonds["mara"])
 	]
 	for child in choices_box.get_children():
 		child.queue_free()
