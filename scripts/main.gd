@@ -303,9 +303,12 @@ func _render() -> void:
 		button.add_theme_stylebox_override("pressed", _flat_style(Color("#34464b"), Color("#c8a879")))
 		button.pressed.connect(_choose.bind(choice))
 		choices_box.add_child(button)
-	if current_scene == "end":
+	if current_scene == "end" or current_scene == "chapter_two_end":
 		var continue_label := Label.new()
-		continue_label.text = "Your choices have been saved in this session. More days will follow in the next chapter."
+		if current_scene == "end":
+			continue_label.text = "Your choices are carried into Wednesday."
+		else:
+			continue_label.text = "End of the current story preview. Your choices remain saved."
 		continue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		continue_label.add_theme_color_override("font_color", Color("#8f9a9d"))
 		choices_box.add_child(continue_label)
