@@ -6,7 +6,7 @@ var current_scene := "morning"
 var traits := {"composure": 0, "openness": 0, "weariness": 0}
 var bonds := {"mother": 0, "mara": 0}
 var flags: Dictionary = {}
-var history: Array[String] = []
+var history: Array = []
 
 var eyebrow: Label
 var heading: Label
