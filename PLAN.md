@@ -21,8 +21,9 @@ A choice-driven, psychologically grounded life story about an ordinary person. T
 ## Current status
 - Repository inspected: initial README only; default branch main; write permission confirmed.
 - Engine selected: Godot 4, UI-first.
+- Target delivery: Android phone APK built by GitHub Actions; portrait layout and ARM64-only package to avoid unnecessary APK size.
 - Milestone 1 files committed: Godot project, opening-day narrative, choice/state tracking, save/load/restart, and validation workflow.
-- Runtime verification passed on commit 2b5e55f: GitHub Actions installed Godot 4.3, imported the project, and launched the opening scene headlessly without errors. The local workspace itself does not have Godot installed.
+- Desktop/headless validation passed earlier. Android export preset and APK workflow are now committed; APK build and package validation are pending.
 
 ## Exit criteria for milestone 1
 Project opens in Godot 4, main scene runs, choices update state, save/load works, and the opening day can be completed without dead ends.
