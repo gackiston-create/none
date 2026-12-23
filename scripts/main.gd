@@ -66,10 +66,76 @@ const STORY := {
 		"body": "The page is not full. It does not need to be. Outside, a bus passes with its windows lit, carrying strangers towards homes Elias will never see.\n\nTomorrow will probably look much like today. The office will open. The radiator will knock. Someone will ask him a question and he will decide, in a second, which part of himself to offer.\n\nBut tonight, for a moment, he can see that these small decisions are not separate from his life. They are his life.\n\n[center][i]End of the opening day.[/i][/center]",
 		"choices": [{"text": "Save this day and close the book for now.", "next": "end", "delta": {}, "flag": "finished_day"}]
 	},
+	"day2_morning": {
+		"date": "WEDNESDAY · 6:52 AM", "title": "What the envelope says",
+		"body": "The radiator knocks twice this morning, then gives up. Elias opens the electricity envelope while the kettle warms. The bill is not disastrous. It is simply more than he wanted to think about before breakfast.\n\nThe amount is underlined in blue pencil. He cannot tell whether the mark is his or someone else's. The envelope has been on the table long enough to become part of the furniture.",
+		"choices": [
+			{"text": "Put the bill beside the calendar and work out what can wait.", "next": "day2_mara", "delta": {"composure": 1}, "flag": "faced_bill"},
+			{"text": "Pay it now. A smaller worry is still a worry.", "next": "day2_mara", "delta": {"weariness": 1}, "flag": "paid_bill"},
+			{"text": "Leave it for tonight. You have other things to think about.", "next": "day2_mara", "delta": {"weariness": 1}, "flag": "delayed_bill"}
+		]
+	},
+	"day2_mara": {
+		"date": "WEDNESDAY · 8:03 AM", "title": "A thing Mara has not told you",
+		"body": "Mara is outside the bakery, balancing a paper bag against her hip. She looks as if she has already had a longer morning than you.\n\nShe tells you the bakery has started putting yesterday's rolls on the counter before closing. 'A public service,' she says. Then, after a pause, she mentions an interview in Bellwether. A small publishing office. Nothing certain yet.\n\n'I thought I'd tell you before it became a whole announcement,' she says. She watches your face, but does not ask you to approve.",
+		"choices": [
+			{"text": "Ask what kind of work she hopes to do there.", "next": "day2_office", "delta": {"mara": 2, "openness": 1}, "flag": "asked_mara_future"},
+			{"text": "Make a joke about her finally escaping this town.", "next": "day2_office", "delta": {"mara": 1, "composure": 1}, "flag": "joked_mara_move"},
+			{"text": "Say you had assumed she was happy here.", "next": "day2_office", "delta": {"weariness": 1}, "flag": "assumed_mara_staying"}
+		]
+	},
+	"day2_office": {
+		"date": "WEDNESDAY · 9:26 AM", "title": "A reasonable request",
+		"body": "Heller has put a second chair beside Elias's desk. A temporary clerk is due next week, and Heller wants Elias to show him the filing system.\n\n'You're patient with the details,' he says. It sounds like praise. It also sounds like another thing that will quietly become Elias's responsibility.\n\nOn the desk is yesterday's folder, still open to the page where the totals stopped agreeing.",
+		"choices": [
+			{"text": "Agree to train the new clerk, but ask what work will be taken off your desk.", "next": "day2_lunch", "delta": {"openness": 1, "composure": 1}, "flag": "set_work_boundary"},
+			{"text": "Agree. It may be easier than making this a discussion.", "next": "day2_lunch", "delta": {"weariness": 1}, "flag": "accepted_training"},
+			{"text": "Tell Heller you cannot take on another responsibility this week.", "next": "day2_lunch", "delta": {"openness": 2, "composure": -1}, "flag": "refused_training"}
+		]
+	},
+	"day2_lunch": {
+		"date": "WEDNESDAY · 12:41 PM", "title": "The things people are doing",
+		"body": "Mara has chosen the café with the crooked clock, partly because the soup is cheap and partly because the owner lets her read the newspaper after lunch. She talks about the publishing office, then about a neighbour who has started keeping pigeons on the roof.\n\nIt is a good conversation, though not the kind Elias would have predicted. For once, he is not the person with news. Mara has plans that do not begin with him, and the world has not ended.",
+		"choices": [
+			{"text": "Tell her you would miss seeing her, without turning it into a request.", "next": "day2_phone", "delta": {"mara": 2, "openness": 2}, "flag": "admitted_missing_mara"},
+			{"text": "Ask if she will write if she gets the job.", "next": "day2_phone", "delta": {"mara": 1}, "flag": "asked_mara_write"},
+			{"text": "Talk about the pigeons. It is easier, and she seems happy to.", "next": "day2_phone", "delta": {"weariness": -1}, "flag": "changed_subject_mara"}
+		]
+	},
+	"day2_phone": {
+		"date": "WEDNESDAY · 6:18 PM", "title": "Your mother's drawer",
+		"body": "Ingrid calls while Elias is taking his coat off. She asks whether he has eaten. He says yes, though lunch was several hours ago.\n\nShe has been sorting the lower drawer in the sideboard. At the back she found a folded timetable with three places written on it in his father's hand. Nothing remarkable: a harbour, a garden outside the city, a small museum.\n\n'He kept saying you two should go somewhere for a day,' she says. 'I don't know if he ever asked you properly.' She does not accuse him. That almost makes it harder to answer.",
+		"choices": [
+			{"text": "Ask her to read the places aloud, slowly.", "next": "day2_evening", "delta": {"mother": 2, "openness": 1}, "flag": "heard_fathers_list"},
+			{"text": "Tell her you remember the trip, though you are not sure you do.", "next": "day2_evening", "delta": {"mother": 1, "weariness": 1}, "flag": "pretended_remembering"},
+			{"text": "Say you can talk about it when you visit on Sunday.", "next": "day2_evening", "delta": {"mother": 1}, "flag": "renewed_sunday"}
+		]
+	},
+	"day2_evening": {
+		"date": "WEDNESDAY · 9:07 PM", "title": "Three places on a timetable",
+		"body": "Elias finds an old timetable in the drawer beneath the telephone. It is not the one Ingrid described; this one has no handwriting on it. He checks anyway, as though memory might be stored between the printed stops.\n\nHe tries to picture the harbour. His father would have complained about the price of tea and then bought two cups. The garden is harder to remember. Perhaps they never went. Perhaps the memory belongs to a different Sunday.\n\nThere is no answer waiting in the paper. Only the fact that someone once thought about going.",
+		"choices": [
+			{"text": "Write the three places on a fresh page, so they do not disappear again.", "next": "day2_reflection", "delta": {"openness": 1}, "flag": "kept_places"},
+			{"text": "Put the timetable away. You do not want to turn it into an obligation.", "next": "day2_reflection", "delta": {"composure": 1}, "flag": "put_away_places"},
+			{"text": "Call your mother back and ask what she remembers about the harbour.", "next": "day2_reflection", "delta": {"mother": 2, "weariness": 1}, "flag": "called_back_about_harbour"}
+		]
+	},
+	"day2_reflection": {
+		"date": "WEDNESDAY · 11:32 PM", "title": "A life that keeps moving",
+		"body": "The day has left no grand conclusion behind. Mara may leave. Heller may ask again. The bill has either been paid or placed somewhere more visible. Ingrid will probably call tomorrow about something practical.\n\nElias thinks of the three places on the timetable. He cannot decide whether the list is a promise, a regret, or simply a list. Perhaps it was only an idea his father had while waiting for a kettle to boil.\n\nOutside, someone laughs on the pavement. The sound rises, fades, and belongs to people Elias will never meet.",
+		"choices": [
+			{"text": "Let the day end. There will be another chance to understand it.", "next": "chapter_two_end", "delta": {}, "flag": "finished_second_day"}
+		]
+	},
+	"chapter_two_end": {
+		"date": "THE ORDINARY HOURS · TWO DAYS IN", "title": "Nothing has been settled",
+		"body": "Two days have passed. Nobody has confessed to a hidden crime. Nobody has been transformed by a speech. But Mara's possible departure is no longer an abstract idea, and Elias has heard something about his father that does not fit neatly into the memories he keeps.\n\nThe town continues around him. The people in it will keep making plans, changing their minds, forgetting things, and remembering them differently. Elias will not be present for all of it.",
+		"choices": []
+	},
 	"end": {
 		"date": "THE ORDINARY HOURS · CHAPTER ONE", "title": "A day, not a destiny",
 		"body": "You have reached the end of the opening day. Elias has not solved a mystery or changed the world. He has simply moved through one Tuesday, carrying old habits and making a few small choices.\n\nThe next chapter will remember what he did today. His relationships, habits, and private understanding of himself will shape what becomes possible.",
-		"choices": []
+		"choices": [{"text": "Begin Wednesday. The town has not been waiting for you.", "next": "day2_morning", "delta": {}, "flag": "began_second_day"}]
 	}
 }
 
@@ -208,7 +274,16 @@ func _render() -> void:
 	var entry: Dictionary = STORY.get(current_scene, STORY["morning"])
 	eyebrow.text = str(entry["date"])
 	heading.text = str(entry["title"])
-	prose.text = str(entry["body"])
+	var displayed_body := str(entry["body"])
+	if current_scene == "day2_morning" and flags.has("opened_bill"):
+		displayed_body += "\\n\\nHe remembers opening it yesterday and putting it aside. The number has not changed; only his willingness to look at it has."
+	if current_scene == "day2_lunch" and flags.has("assumed_mara_staying"):
+		displayed_body += "\\n\\nMara notices that he keeps speaking as if the interview is already a decision she has made against him. She lets the silence sit for a moment, then asks whether he has ever wanted to leave."
+	if current_scene == "day2_phone" and flags.has("promised_visit"):
+		displayed_body += "\\n\\nIngrid asks whether Sunday is still possible. She says it lightly, but waits for the answer."
+	if current_scene == "day2_phone" and flags.has("postcard_away"):
+		displayed_body += "\\n\\nThere is a small pause before she mentions the timetable. Perhaps she had hoped he would call first."
+	prose.text = displayed_body
 	status_line.text = "COMPOSURE %d   ·   OPENNESS %d   ·   FATIGUE %d   ·   MOTHER %d   ·   MARA %d" % [
 		int(traits["composure"]), int(traits["openness"]), int(traits["weariness"]), int(bonds["mother"]), int(bonds["mara"])
 	]
