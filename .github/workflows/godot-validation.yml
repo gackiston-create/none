@@ -76,6 +76,9 @@ jobs:
       - name: Import and validate project
         run: godot --headless --editor --path . --quit
 
+      - name: Validate story graph and choice destinations
+        run: godot --headless --path . --script res://tests/story_validation.gd
+
       - name: Export installable Android APK
         run: |
           mkdir -p build
