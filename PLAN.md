@@ -38,9 +38,9 @@ This is the most important current story milestone. It deepens the original open
 - Narrative expansion started: added `STORY_BIBLE.md` and an eight-scene second-day sequence.
 - New story threads: Mara's possible move and independent plans; the mother's ordinary grief and a small list left by Elias's father; Elias's tendency to confuse avoidance with kindness; work responsibilities and boundaries.
 - Choices from the first day now condition selected second-day lines. New choices also update relationship and personal-state values.
-- Current narrative validation: static source checks confirm the new scenes, continuation path, consequence callbacks, and existing save/load functions are present. Godot runtime/Android workflow validation is still pending for this commit.
+- Validation passed on commit `bfa2b1c`: GitHub Actions imported the project in Godot 4.3, completed the headless project validation, exported the Android APK, and uploaded the artifact. Static route checks also found 15 scene nodes, 36 choice links, and no missing scene targets. Physical-device playtesting remains outstanding.
 - Android APK successfully built by GitHub Actions on commit ba6533e. The workflow imported the Godot project, exported the APK, verified the ZIP contents, inspected the Android package metadata, and uploaded the artifact.
-- APK: 24,145,227 bytes; package ID `com.gackiston.theordinaryhours`; version 0.1.0; Android target SDK 34; ARM64 build.
+- Latest narrative APK: 24,149,323 bytes; SHA256 `a323a8be353bc67175834f61ba600ba29d753ab04bb2a0fe406c1c04c31b392c`. Package ID `com.gackiston.theordinaryhours`; version 0.1.0; Android target SDK 34; ARM64 build. This is a debug build for testing, not a store release.
 - Root cause of the earlier export block was missing ETC2/ASTC texture import support. Enabled `rendering/textures/vram_compression/import_etc2_astc=true` for Android.
 
 ## Exit criteria for milestone 1
