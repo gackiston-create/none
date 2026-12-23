@@ -29,6 +29,9 @@ Practical, proud, and lonely in ways she rarely names. She sometimes speaks of h
 ### Mr. Heller — Elias's supervisor
 A careful administrator who believes keeping the office functioning is a form of care. He can be considerate and self-serving in the same conversation. He is not a villain; he has learned to make requests sound like facts.
 
+### Mrs. Varga — upstairs neighbour
+A practical woman in her early sixties who has lived above Elias for six years. Formerly worked as a tram conductor. She is dryly funny, proud of managing on her own, and currently trying to make room for her granddaughter Ruth, who may come to stay. She does not exist to deliver exposition: she has her own family rhythms, small domestic plans, and a way of showing gratitude that avoids emotional speeches.
+
 ### The late father
 Present through habits, objects, other people's memories and Elias's own selective recollection. He should never become a saint or a hidden monster. Different memories of him can all be true.
 
@@ -37,7 +40,7 @@ Present through habits, objects, other people's memories and Elias's own selecti
 - **Mara's next chapter:** her possible move is real whether or not Elias approves. The player can be curious, supportive, evasive or selfish; the relationship changes accordingly.
 - **The father's ordinary traces:** practical notes, repeated routes, small promises and conflicting recollections gradually complicate Elias's memory without resolving grief into a neat answer.
 - **Work as shelter and trap:** the municipal office gives Elias order and identity while quietly consuming the hours he says he wants back.
-- **The town remembers:** familiar places change, people refer to events Elias did not witness, and routines evolve independently of him.
+- **The town remembers:** familiar places change, people refer to events Elias did not witness, and routines evolve independently of him. Mrs. Varga's domestic life is one small window into that wider world.
 
 ## Motifs
 - The radiator: a building's persistent, imperfect rhythm; later scenes should subtly change how Elias hears it.
